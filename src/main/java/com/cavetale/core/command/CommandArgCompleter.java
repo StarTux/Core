@@ -162,6 +162,22 @@ public interface CommandArgCompleter {
         };
     }
 
+    static CommandArgCompleter produceList(final Function<String[], List<String>> listFunction) {
+        return new CommandArgCompleter() {
+            @Override
+            public List<String> complete(CommandContext context, CommandNode node, String arg) {
+                final String lower = arg.toLowerCase();
+                final List<String> result = new ArrayList<>();
+                for (String it : listFunction.apply(context.getArgs())) {
+                    if (it.toLowerCase().contains(lower)) {
+                        result.add(it);
+                    }
+                }
+                return result;
+            }
+        };
+    }
+
     static CommandArgCompleter producePlayerList(final BiFunction<Player, String[], List<String>> listFunction) {
         return new CommandArgCompleter() {
             @Override
