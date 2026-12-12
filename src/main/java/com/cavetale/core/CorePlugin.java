@@ -4,6 +4,7 @@ import com.cavetale.core.bungee.Bungee;
 import com.cavetale.core.command.CommandArgCompleter;
 import com.cavetale.core.command.CommandNode;
 import com.cavetale.core.command.CommandWarn;
+import com.cavetale.core.connect.KeyValueStore;
 import com.cavetale.core.event.block.PlayerBlockAbilityQuery;
 import com.cavetale.core.event.block.PlayerBreakBlockEvent;
 import com.cavetale.core.event.entity.PlayerEntityAbilityQuery;
@@ -19,6 +20,7 @@ import com.cavetale.core.struct.Cuboid;
 import com.cavetale.core.text.LineWrap;
 import java.util.Arrays;
 import java.util.List;
+import java.util.UUID;
 import lombok.Getter;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
@@ -99,6 +101,29 @@ public final class CorePlugin extends JavaPlugin {
                     sender.sendMessage("category=" + com.cavetale.core.connect.ServerCategory.current());
                     sender.sendMessage("group=" + com.cavetale.core.connect.ServerGroup.current());
                     return true;
+                });
+        coreCommand.addChild("keyvaluestore").denyTabCompletion()
+            .description("Test KeyValueStore")
+            .senderCaller(sender -> {
+                    final String value = UUID.randomUUID().toString();
+                    final String key = "cavetale.core.test." + value;
+                    KeyValueStore.get().setAsync(key, value, 30L, writeError -> {
+                            if (writeError != null) {
+                                Bukkit.getScheduler().runTask(this, () -> sender.sendMessage("KeyValueStore write failed: " + writeError));
+                                return;
+                            }
+                            KeyValueStore.get().getAsync(key, (result, readError) -> {
+                                    Bukkit.getScheduler().runTask(this, () -> {
+                                            if (readError != null) {
+                                                sender.sendMessage("KeyValueStore read failed: " + readError);
+                                            } else if (value.equals(result)) {
+                                                sender.sendMessage("KeyValueStore test passed");
+                                            } else {
+                                                sender.sendMessage("KeyValueStore expected " + value + " but got " + result);
+                                            }
+                                        });
+                                });
+                        });
                 });
         coreCommand.addChild("spawnitem")
             .playerCaller((player, args) -> {
