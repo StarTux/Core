@@ -73,7 +73,7 @@ public final class PlayerTeleportUtil {
             for (int dx = -d; dx <= d; dx += 1) {
                 if (dx * dx + dz * dz > dd) continue; // circular
                 final int x = cx + dx;
-                final int z = dz + dz;
+                final int z = cz + dz;
                 lock++;
                 world.getChunkAtAsync(x, z, (Consumer<Chunk>) chunk -> {
                         increaseChunkLoad(chunk);
