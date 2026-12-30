@@ -3,11 +3,9 @@ package com.cavetale.core.font;
 import io.papermc.paper.registry.RegistryKey;
 import java.util.function.Supplier;
 import lombok.Getter;
-import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.ComponentLike;
 import net.kyori.adventure.text.format.NamedTextColor;
-import net.kyori.adventure.text.format.Style;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.potion.PotionType;
 import static com.cavetale.core.CorePlugin.plugin;
@@ -75,10 +73,7 @@ public enum VanillaEffects implements Font, ComponentLike {
         this.emojiName = name().toLowerCase() + "_effect";
         this.filename = "minecraft:mob_effect/" + name().toLowerCase();
         this.character = (char) character;
-        this.component = Component.text((char) character)
-            .style(Style.style()
-                   .font(Key.key("cavetale:default"))
-                   .color(NamedTextColor.WHITE));
+        this.component = Sprites.vanillaSprite(this, NamedTextColor.WHITE);
         this.displayName = Component.text(toCamelCase(" ", this));
     }
 
