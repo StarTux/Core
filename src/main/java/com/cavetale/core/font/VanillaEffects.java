@@ -55,6 +55,8 @@ public enum VanillaEffects implements Font, ComponentLike {
     TRIAL_OMEN(() -> PotionEffectType.TRIAL_OMEN, 0xE00E),
     DARKNESS(() -> PotionEffectType.DARKNESS, 0xE00F),
     OOZING(() -> PotionEffectType.OOZING, 0xE010),
+    BREATH_OF_THE_NAUTILUS(() -> PotionEffectType.BREATH_OF_THE_NAUTILUS, 0xE034),
+    FREEZING(() -> PotionEffectType.FREEZING, 0xE035),
     ;
 
     public final Supplier<PotionEffectType> potionEffectTypeSupplier;
